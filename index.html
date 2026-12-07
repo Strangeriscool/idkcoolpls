@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#d9f1f3" />
+  <meta name="description" content="Carve the mountain, hit the rails, and stack your best trick combos in Snowline." />
+  <title>Snowline — Ride the mountain</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="mountain" aria-label="Three-dimensional snowboarding game. Use the arrow keys or A and D to steer, Space to jump, and Z or X in the air to perform tricks."></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar"><a class="wordmark" href="#" aria-label="Snowline home"><span class="mark">S</span><span>SNOW<span class="word-light">LINE</span></span></a><div class="top-note"><span class="live-dot"></span> RIDING THE RIDGELINE</div><button class="sound-button" id="soundButton" aria-label="Toggle sound" title="Toggle sound">♫</button></header>
+    <section class="hud" aria-live="polite">
+      <div class="hud-card score-card"><span class="eyebrow">YOUR SCORE</span><strong id="score">000000</strong><span class="combo" id="combo">FIND YOUR LINE</span></div>
+      <div class="hud-card run-card"><span class="eyebrow">RUN</span><strong><span id="distance">0</span><small>m</small></strong><div class="speed-row"><span>SPEED</span><b id="speed">0 km/h</b></div></div>
+    </section>
+    <div class="course-label"><span class="course-pin"></span><div><b>BLUEBIRD RIDGE</b><span>THE NORTH FACE · 01</span></div></div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <section class="start-panel" id="startPanel"><div class="panel-top"><span class="season-tag"><span></span> WINTER SESSION 01</span><span class="vertical-note">HIGH ALTITUDE / LOW PRESSURE</span></div><div class="hero-copy"><p class="eyebrow">YOUR MOUNTAIN IS WAITING</p><h1>Find your<br/><em>own line.</em></h1><p class="intro">Drop into the ridge. Carve the fresh snow. Make the mountain yours.</p><button id="startButton" class="ride-button"><span>DROP IN</span><span class="button-arrow">↗</span></button><p class="best-line">PERSONAL BEST <strong id="bestScore">000000</strong></p></div><div class="panel-bottom"><span>01 — 03</span><span>BLUEBIRD RIDGE</span><span>↘ 45° N</span></div></section>
+    <section class="finish-panel hidden" id="finishPanel"><span class="eyebrow">RUN COMPLETE · BLUEBIRD RIDGE</span><h2 id="finishTitle">That was a line.</h2><p class="finish-score"><span>YOUR SCORE</span><strong id="finalScore">000000</strong></p><div class="finish-stats"><div><span>DISTANCE</span><b id="finalDistance">0 m</b></div><div><span>BEST COMBO</span><b id="bestCombo">—</b></div></div><button id="againButton" class="ride-button"><span>RIDE AGAIN</span><span class="button-arrow">↗</span></button></section>
+    <footer class="bottom-bar"><div class="controls"><span class="control-group"><kbd>←</kbd><kbd>→</kbd><span>CARVE</span></span><i></i><span class="control-group"><kbd>SPACE</kbd><span>OLLIE</span></span><i></i><span class="control-group"><kbd>Z</kbd><kbd>X</kbd><span>TRICK</span></span></div><span class="footer-note">A LITTLE PLACE ABOVE THE CLOUDS</span></footer>
+    <div class="touch-controls" aria-label="Touch controls"><button data-control="left" aria-label="Carve left">←</button><button data-control="jump" aria-label="Jump">↑</button><button data-control="trick" aria-label="Trick">✳</button><button data-control="right" aria-label="Carve right">→</button></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" crossorigin="anonymous"></script>
+  <script>if (!window.THREE) document.write('<script src="https://unpkg.com/three@0.170.0/build/three.min.js"><\/script>');</script>
+  <script src="./game.js"></script>
+</body>
+</html>
